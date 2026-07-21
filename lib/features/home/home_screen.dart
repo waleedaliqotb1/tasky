@@ -7,7 +7,7 @@ import 'package:gap/gap.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/models/task_model.dart';
-import 'package:tasky/screens/add_task.dart';
+import 'package:tasky/features/add_task/add_task.dart';
 
 import 'package:tasky/widgets/archived_task_widget.dart';
 import 'package:tasky/widgets/custom_elevatedbtn.dart';

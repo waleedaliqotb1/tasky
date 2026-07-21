@@ -3,7 +3,7 @@ import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/core/widgets/custom_checkbox.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/models/task_model.dart';
-import 'package:tasky/screens/high_priority_task_screen.dart';
+import 'package:tasky/features/tasks/high_priority_task_screen.dart';
 import 'package:tasky/widgets/app_color.dart';
 import 'package:tasky/widgets/custom_text.dart';
 

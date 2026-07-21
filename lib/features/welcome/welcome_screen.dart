@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
-import 'package:tasky/main_screen.dart';
+import 'package:tasky/features/navigation/main_screen.dart';
 import 'package:tasky/widgets/custom_text.dart';
 
 class WelcomeScreen extends StatelessWidget {
