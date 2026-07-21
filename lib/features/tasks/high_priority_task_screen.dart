@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/models/task_model.dart';
 import 'package:tasky/widgets/custom_text.dart';
-import 'package:tasky/widgets/task_List_widget.dart';
+import 'package:tasky/core/components/task_List_widget.dart';
 
 class HighPriorityScreen extends StatefulWidget {
   const HighPriorityScreen({super.key});

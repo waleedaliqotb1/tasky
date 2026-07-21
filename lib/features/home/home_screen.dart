@@ -9,11 +9,11 @@ import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/models/task_model.dart';
 import 'package:tasky/features/add_task/add_task.dart';
 
-import 'package:tasky/widgets/archived_task_widget.dart';
+import 'package:tasky/features/home/components/archived_task_widget.dart';
 import 'package:tasky/widgets/custom_elevatedbtn.dart';
 import 'package:tasky/widgets/custom_text.dart';
-import 'package:tasky/widgets/high_priority_task_widget.dart';
-import 'package:tasky/widgets/sliver_task_list_widget%20.dart';
+import 'package:tasky/features/home/components/high_priority_task_widget.dart';
+import 'package:tasky/features/home/components/sliver_task_list_widget%20.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
