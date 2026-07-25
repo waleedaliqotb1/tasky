@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'package:gap/gap.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
@@ -39,7 +40,7 @@ class _HomeState extends State<Home> {
 
   void _laodname() async {
     setState(() {
-      username = PrefrancesManeger().getString('username') ?? "";
+      username = PrefrancesManeger().getString(StorageKey.username) ?? "";
       userImagePath = PrefrancesManeger().getString('user_image');
     });
   }

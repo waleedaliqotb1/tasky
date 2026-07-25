@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
@@ -10,7 +11,7 @@ class WelcomeScreen extends StatelessWidget {
   final TextEditingController controller = TextEditingController();
   final GlobalKey<FormState> _key = GlobalKey();
   Future<void> savename() async {
-    await PrefrancesManeger().setString('username', controller.text);
+    await PrefrancesManeger().setString(StorageKey.username, controller.text);
   }
 
   @override

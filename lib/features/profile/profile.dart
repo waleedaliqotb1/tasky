@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
@@ -33,7 +34,7 @@ class _ProfileState extends State<Profile> {
 
   void _loadData() async {
     setState(() {
-      username = PrefrancesManeger().getString("username") ?? "";
+      username = PrefrancesManeger().getString(StorageKey.username) ?? "";
       motivationQuote = PrefrancesManeger().getString("motivationQuote");
       userImagePath = PrefrancesManeger().getString("user_image");
 
@@ -176,7 +177,7 @@ class _ProfileState extends State<Profile> {
               ),
               ListTile(
                 onTap: () async {
-                  PrefrancesManeger().remove("username");
+                  PrefrancesManeger().remove(StorageKey.username);
                   PrefrancesManeger().remove("motivationQuote");
                   PrefrancesManeger().remove("tasks");
                   Navigator.pushAndRemoveUntil(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/theme/dark_theme.dart';
 import 'package:tasky/core/theme/light_theme.dart';
@@ -10,7 +11,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PrefrancesManeger().init();
 
-  final username = PrefrancesManeger().getString("username");
+  final username = PrefrancesManeger().getString(StorageKey.username);
   ThemeController().init();
 
   runApp(MyApp(username: username));

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
 import 'package:tasky/widgets/custom_elevatedbtn.dart';
@@ -65,7 +66,7 @@ class _UserDetailsState extends State<UserDetails> {
                 onPressed: () async {
                   if (_key.currentState!.validate()) {
                     await PrefrancesManeger().setString(
-                      "username",
+                      StorageKey.username,
                       userNameController.text,
                     );
                     await PrefrancesManeger().setString(
