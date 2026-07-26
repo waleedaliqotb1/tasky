@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/enums/task_item_actions_enum.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
@@ -211,7 +212,7 @@ class TaskItemWidget extends StatelessWidget {
                       onPressed: () async {
                         if (key.currentState?.validate() ?? false) {
                           final taskJson = PrefrancesManeger().getString(
-                            "tasks",
+                            StorageKey.tasks,
                           );
                           List<dynamic> listTasks = [];
                           if (taskJson != null) {
@@ -231,7 +232,7 @@ class TaskItemWidget extends StatelessWidget {
                           listTasks[index] = newmodel.toJson();
                           final taskEncode = jsonEncode(listTasks);
                           await PrefrancesManeger().setString(
-                            "tasks",
+                            StorageKey.tasks,
                             taskEncode,
                           );
                           Navigator.of(context).pop(true);

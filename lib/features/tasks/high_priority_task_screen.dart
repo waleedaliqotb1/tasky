@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/models/task_model.dart';
@@ -28,7 +29,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
       isLoading = true;
     });
     await Future.delayed(Duration(milliseconds: 400));
-    final finaltask = PrefrancesManeger().getString("tasks");
+    final finaltask = PrefrancesManeger().getString(StorageKey.tasks);
 
     if (finaltask != null) {
       final taskAfterDecode = jsonDecode(finaltask) as List<dynamic>;
@@ -51,7 +52,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
   _deleteTask(int? id) async {
     if (id == null) return;
 
-    final data = PrefrancesManeger().getString("tasks");
+    final data = PrefrancesManeger().getString(StorageKey.tasks);
 
     if (data == null) return;
 
@@ -62,7 +63,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
     allTasks.removeWhere((task) => task.id == id);
 
     await PrefrancesManeger().setString(
-      "tasks",
+      StorageKey.tasks,
       jsonEncode(allTasks.map((e) => e.toJson()).toList()),
     );
 
@@ -107,7 +108,9 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
                     setState(() {
                       HighPriorityTasks[index!].isDone = value ?? false;
                     });
-                    final allData = PrefrancesManeger().getString("tasks");
+                    final allData = PrefrancesManeger().getString(
+                      StorageKey.tasks,
+                    );
                     if (allData != null) {
                       List<TaskModel> allDataList =
                           (jsonDecode(allData) as List)
@@ -121,7 +124,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
                       if (newIndex != -1) {
                         allDataList[newIndex] = HighPriorityTasks[index!];
                         await PrefrancesManeger().setString(
-                          "tasks",
+                          StorageKey.tasks,
                           jsonEncode(
                             allDataList
                                 .map((element) => element.toJson())

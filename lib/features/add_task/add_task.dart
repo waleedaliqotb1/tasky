@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
 import 'package:tasky/models/task_model.dart';
@@ -93,7 +94,9 @@ class _AddTaskState extends State<AddTask> {
                   onPressed: () async {
                     //{} to store data in list <map<string,dynamic>
                     if (_key.currentState!.validate()) {
-                      final taskJson = PrefrancesManeger().getString("tasks");
+                      final taskJson = PrefrancesManeger().getString(
+                        StorageKey.tasks,
+                      );
 
                       List<dynamic> listTasks =
                           []; // list <map<string,dynamic>>
@@ -118,7 +121,10 @@ class _AddTaskState extends State<AddTask> {
                       final taskEncode = jsonEncode(
                         listTasks,
                       ); //! from json to string
-                      await PrefrancesManeger().setString("tasks", taskEncode);
+                      await PrefrancesManeger().setString(
+                        StorageKey.tasks,
+                        taskEncode,
+                      );
 
                       Navigator.pop(context, true);
                     }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 
 import 'package:tasky/core/services/prefrances_maneger.dart';
 import 'package:tasky/models/task_model.dart';
@@ -30,7 +31,7 @@ class _TodoScreenState extends State<TodoScreen> {
     });
     await Future.delayed(Duration(milliseconds: 400));
 
-    final finaltask = PrefrancesManeger().getString("tasks");
+    final finaltask = PrefrancesManeger().getString(StorageKey.tasks);
     if (finaltask != null) {
       final taskAfterDecode = jsonDecode(finaltask) as List<dynamic>;
 
@@ -52,7 +53,7 @@ class _TodoScreenState extends State<TodoScreen> {
   _deleteTask(int? id) async {
     if (id == null) return;
 
-    final data = PrefrancesManeger().getString("tasks");
+    final data = PrefrancesManeger().getString(StorageKey.tasks);
 
     if (data == null) return;
 
@@ -63,7 +64,7 @@ class _TodoScreenState extends State<TodoScreen> {
     allTasks.removeWhere((task) => task.id == id);
 
     await PrefrancesManeger().setString(
-      "tasks",
+      StorageKey.tasks,
       jsonEncode(allTasks.map((e) => e.toJson()).toList()),
     );
 
@@ -111,7 +112,9 @@ class _TodoScreenState extends State<TodoScreen> {
                       toDoTask[index!].isDone = value ?? false;
                     });
 
-                    final allData = PrefrancesManeger().getString('tasks');
+                    final allData = PrefrancesManeger().getString(
+                      StorageKey.tasks,
+                    );
                     if (allData != null) {
                       List<TaskModel> allDataList =
                           (jsonDecode(allData) as List)
@@ -122,7 +125,7 @@ class _TodoScreenState extends State<TodoScreen> {
                       );
                       allDataList[newIndex] = toDoTask[index!];
                       await PrefrancesManeger().setString(
-                        'tasks',
+                        StorageKey.tasks,
                         jsonEncode(allDataList),
                       );
                       _laodtask();

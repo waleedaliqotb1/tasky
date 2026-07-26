@@ -22,7 +22,7 @@ class HomeController with ChangeNotifier {
 
   void laodname() async {
     username = PrefrancesManeger().getString(StorageKey.username) ?? "";
-    userImagePath = PrefrancesManeger().getString(StorageKey.user_image);
+    userImagePath = PrefrancesManeger().getString(StorageKey.userImage);
     notifyListeners();
   }
 
@@ -30,7 +30,7 @@ class HomeController with ChangeNotifier {
     isLoading = true;
 
     await Future.delayed(Duration(milliseconds: 400));
-    final finaltask = PrefrancesManeger().getString("tasks");
+    final finaltask = PrefrancesManeger().getString(StorageKey.tasks);
     if (finaltask != null) {
       final taskAfterDecode = jsonDecode(finaltask) as List<dynamic>;
       totalDoneTasks = tasks.where((e) => e.isDone).length;
@@ -57,7 +57,10 @@ class HomeController with ChangeNotifier {
     notifyListeners();
     final updatedTask = tasks.map((element) => element.toJson()).toList();
 
-    await PrefrancesManeger().setString('tasks', jsonEncode(updatedTask));
+    await PrefrancesManeger().setString(
+      StorageKey.tasks,
+      jsonEncode(updatedTask),
+    );
   }
 
   deleteTask(int id) async {
@@ -66,6 +69,9 @@ class HomeController with ChangeNotifier {
     notifyListeners();
 
     final updatedTask = tasks.map((element) => element.toJson()).toList();
-    await PrefrancesManeger().setString('tasks', jsonEncode(updatedTask));
+    await PrefrancesManeger().setString(
+      StorageKey.tasks,
+      jsonEncode(updatedTask),
+    );
   }
 }
