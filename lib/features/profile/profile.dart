@@ -35,8 +35,10 @@ class _ProfileState extends State<Profile> {
   void _loadData() async {
     setState(() {
       username = PrefrancesManeger().getString(StorageKey.username) ?? "";
-      motivationQuote = PrefrancesManeger().getString("motivationQuote");
-      userImagePath = PrefrancesManeger().getString("user_image");
+      motivationQuote = PrefrancesManeger().getString(
+        StorageKey.motivationQuote,
+      );
+      userImagePath = PrefrancesManeger().getString(StorageKey.user_image);
 
       isLoading = false;
     });
@@ -178,7 +180,7 @@ class _ProfileState extends State<Profile> {
               ListTile(
                 onTap: () async {
                   PrefrancesManeger().remove(StorageKey.username);
-                  PrefrancesManeger().remove("motivationQuote");
+                  PrefrancesManeger().remove(StorageKey.motivationQuote);
                   PrefrancesManeger().remove("tasks");
                   Navigator.pushAndRemoveUntil(
                     context,
@@ -205,7 +207,7 @@ class _ProfileState extends State<Profile> {
     // انشاء ملف جديد يحفظ فيه نسخه من كل صوره يضعها المستخدم
     final appDir = await getApplicationDocumentsDirectory();
     final newFile = await File(file.path).copy('${appDir.path}/ ${file.name}');
-    await PrefrancesManeger().setString('user_image', newFile.path);
+    await PrefrancesManeger().setString(StorageKey.user_image, newFile.path);
   }
 }
 

@@ -70,7 +70,7 @@ class _UserDetailsState extends State<UserDetails> {
                       userNameController.text,
                     );
                     await PrefrancesManeger().setString(
-                      "motivationQuote",
+                      StorageKey.motivationQuote,
                       motivationQuoteController.text,
                     );
 
